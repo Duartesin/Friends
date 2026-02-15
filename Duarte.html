@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mis Amigas ✨</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+    color:white;
+}
+
+/* CONTENEDOR */
+.contenido{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.8);
+    text-align:center;
+    max-width:750px;
+    padding:20px;
+    opacity:0;
+    animation:entrada 3s forwards;
+}
+
+@keyframes entrada{
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+h1{
+    font-size:45px;
+    margin-bottom:20px;
+    animation:brillo 3s infinite alternate;
+}
+
+@keyframes brillo{
+    from{text-shadow:0 0 10px #fff;}
+    to{text-shadow:0 0 25px #ffd700;}
+}
+
+p{
+    font-size:20px;
+    line-height:1.7;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    background:#ffd700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+/* FIRMA */
+.firma{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    letter-spacing:3px;
+    font-size:18px;
+}
+
+/* ESTRELLAS */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* CORAZONES */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+/* CLICK EFECTO */
+.spark{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:#ffd700;
+    border-radius:50%;
+    pointer-events:none;
+    animation:explosion 0.8s ease-out forwards;
+}
+
+@keyframes explosion{
+    to{
+        transform:scale(3);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="contenido">
+    <h1>Para Mis Increíbles Amigas 💛</h1>
+
+    <p>
+        Gracias por cada risa, cada consejo y cada momento inolvidable.
+        Ustedes iluminan mi vida como estrellas en la galaxia.
+    </p>
+
+    <p>
+        Les deseo éxito infinito, sueños cumplidos,
+        felicidad verdadera y un futuro brillante.
+    </p>
+
+    <p>
+        Nunca olviden lo valiosas y fuertes que son.
+        Siempre contaré con ustedes y ustedes conmigo.
+    </p>
+
+    <button onclick="document.getElementById('musica').play()">
+        Activar Música 🎵
+    </button>
+</div>
+
+<audio id="musica" autoplay loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="firma">
+    DE DUARTE PARA TI ✨
+</div>
+
+<script>
+/* ESTRELLAS DINÁMICAS */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<200;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        radius:Math.random()*1.5,
+        speed:Math.random()*0.5
+    });
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(star=>{
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+        ctx.fill();
+        star.y += star.speed;
+        if(star.y>canvas.height){
+            star.y=0;
+            star.x=Math.random()*canvas.width;
+        }
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ESTRELLAS FUGACES */
+setInterval(()=>{
+    let shooting = document.createElement("div");
+    shooting.style.position="absolute";
+    shooting.style.width="2px";
+    shooting.style.height="100px";
+    shooting.style.background="linear-gradient(white,transparent)";
+    shooting.style.top=Math.random()*window.innerHeight+"px";
+    shooting.style.left=Math.random()*window.innerWidth+"px";
+    shooting.style.transform="rotate(45deg)";
+    shooting.style.animation="shoot 1s linear";
+    document.body.appendChild(shooting);
+    setTimeout(()=>shooting.remove(),1000);
+},4000);
+
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes shoot{
+    from{transform:translate(0,0) rotate(45deg);opacity:1;}
+    to{transform:translate(300px,300px) rotate(45deg);opacity:0;}
+}`;
+document.head.appendChild(style);
+
+/* CORAZONES */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💛";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},1500);
+
+/* EFECTO CLICK */
+document.addEventListener("click",(e)=>{
+    let spark=document.createElement("div");
+    spark.className="spark";
+    spark.style.left=e.clientX+"px";
+    spark.style.top=e.clientY+"px";
+    document.body.appendChild(spark);
+    setTimeout(()=>spark.remove(),800);
+});
+</script>
+
+</body>
+</html>
+
